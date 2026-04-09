@@ -1,0 +1,5 @@
+Place PWA icon files here:
+- icon-192.png  (192x192 pixels)
+- icon-512.png  (512x512 pixels)
+
+These icons are referenced in /public/manifest.json for the Basira AI PWA.
