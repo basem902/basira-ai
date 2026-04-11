@@ -1,130 +1,699 @@
+/* ============================================================
+   بصيرة AI — نظام التصميم الأساسي
+   Basira AI — Core Design System
+   Tailwind CSS v4 — @theme directive (لا يوجد tailwind.config.ts)
+   ============================================================ */
+
+/* --- استيراد Tailwind v4 الأساسي --- */
 @import "tailwindcss";
+
+/* --- مكتبة الحركات --- */
 @import "tw-animate-css";
+
+/* --- مكونات shadcn/ui (keyframes والمتغيرات المخصصة) --- */
 @import "shadcn/tailwind.css";
+
+/* ============================================================
+   @custom-variant — تعريف متغيرات الوضع الداكن
+   يُستخدم مع shadcn وnext-themes معًا
+   ============================================================ */
 
 @custom-variant dark (&:is(.dark *));
 
+/* ============================================================
+   @theme inline — ربط متغيرات CSS بأدوات Tailwind v4
+   Tailwind reads these to generate utility classes like
+   bg-background, text-foreground, border-border …
+   ============================================================ */
+
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
+  /* --- ألوان shadcn الأساسية (مرتبطة بمتغيرات CSS) --- */
+  --color-background:         var(--background);
+  --color-foreground:         var(--foreground);
+  --color-card:               var(--card);
+  --color-card-foreground:    var(--card-foreground);
+  --color-popover:            var(--popover);
   --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
+  --color-primary:            var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary:          var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted:              var(--muted);
+  --color-muted-foreground:   var(--muted-foreground);
+  --color-accent:             var(--accent);
+  --color-accent-foreground:  var(--accent-foreground);
+  --color-destructive:        var(--destructive);
+  --color-border:             var(--border);
+  --color-input:              var(--input);
+  --color-ring:               var(--ring);
+
+  /* --- ألوان المخططات البيانية --- */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* --- ألوان الشريط الجانبي --- */
+  --color-sidebar:                    var(--sidebar);
+  --color-sidebar-foreground:         var(--sidebar-foreground);
+  --color-sidebar-primary:            var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent:             var(--sidebar-accent);
+  --color-sidebar-accent-foreground:  var(--sidebar-accent-foreground);
+  --color-sidebar-border:             var(--sidebar-border);
+  --color-sidebar-ring:               var(--sidebar-ring);
+
+  /* --- ألوان بصيرة AI المخصصة --- */
+  /* خلفيات */
+  --color-bg-primary:  var(--basira-bg-primary);
+  --color-bg-surface:  var(--basira-bg-surface);
+  --color-bg-elevated: var(--basira-bg-elevated);
+  --color-bg-overlay:  var(--basira-bg-overlay);
+
+  /* لون التمييز — نيلي/بنفسجي */
+  --color-indigo:         #6366f1;
+  --color-indigo-light:   #818cf8;
+  --color-indigo-dim:     #4f46e5;
+  --color-indigo-subtle:  #312e81;
+
+  /* ألوان الحالة */
+  --color-success:         #10b981;
+  --color-success-dim:     #059669;
+  --color-success-subtle:  #064e3b;
+  --color-warning:         #f59e0b;
+  --color-warning-dim:     #d97706;
+  --color-warning-subtle:  #78350f;
+  --color-danger:          #ef4444;
+  --color-danger-dim:      #dc2626;
+  --color-danger-subtle:   #7f1d1d;
+  --color-info:            #3b82f6;
+  --color-info-dim:        #2563eb;
+  --color-info-subtle:     #1e3a8a;
+
+  /* نصوص بصيرة */
+  --color-text-primary:   var(--basira-text-primary);
+  --color-text-secondary: var(--basira-text-secondary);
+  --color-text-muted:     var(--basira-text-muted);
+
+  /* حدود بصيرة */
+  --color-border-strong:  var(--basira-border-strong);
+  --color-border-subtle:  var(--basira-border-subtle);
+
+  /* --- الخطوط --- */
+  --font-sans:    var(--font-inter), var(--font-ibm-plex-arabic), -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-arabic:  var(--font-ibm-plex-arabic), "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif;
+  --font-latin:   var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono:    var(--font-geist-mono), "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  --font-heading: var(--font-ibm-plex-arabic), var(--font-inter), sans-serif;
+
+  /* --- أحجام النص الإضافية --- */
+  --text-2xs: 0.625rem; /* 10px — نص صغير جدًا */
+
+  /* --- نصف قطر الحواف (فوق ما تعرّفه shadcn) --- */
+  --radius-sm:  calc(var(--radius) * 0.6);
+  --radius-md:  calc(var(--radius) * 0.8);
+  --radius-lg:  var(--radius);
+  --radius-xl:  calc(var(--radius) * 1.4);
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-full: 9999px;
+
+  /* --- منحنيات الحركة المخصصة --- */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in:     cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:    cubic-bezier(0, 0, 0.2, 1);
 }
+
+/* ============================================================
+   متغيرات CSS العامة — الوضع الفاتح (القيم الافتراضية)
+   CSS custom properties — Light mode defaults
+   ============================================================ */
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
+  color-scheme: light;
+
+  /* --- ألوان shadcn الأساسية (فاتح) --- */
+  --background:         oklch(1 0 0);        /* #ffffff */
+  --foreground:         oklch(0.145 0 0);    /* #0f172a */
+  --card:               oklch(1 0 0);
+  --card-foreground:    oklch(0.145 0 0);
+  --popover:            oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --primary:            oklch(0.205 0 0);
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
+  --secondary:          oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
+  --muted:              oklch(0.97 0 0);
+  --muted-foreground:   oklch(0.556 0 0);
+  --accent:             oklch(0.97 0 0);
+  --accent-foreground:  oklch(0.205 0 0);
+  --destructive:        oklch(0.577 0.245 27.325); /* #ef4444 */
+  --border:             oklch(0.922 0 0);    /* #e2e8f0 */
+  --input:              oklch(0.922 0 0);
+  --ring:               oklch(0.708 0 0);
+  --chart-1:            oklch(0.87 0 0);
+  --chart-2:            oklch(0.556 0 0);
+  --chart-3:            oklch(0.439 0 0);
+  --chart-4:            oklch(0.371 0 0);
+  --chart-5:            oklch(0.269 0 0);
+  --radius:             0.625rem;
+  --sidebar:            oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary:    oklch(0.205 0 0);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-accent:     oklch(0.97 0 0);
+  --sidebar-accent-foreground:  oklch(0.205 0 0);
+  --sidebar-border:     oklch(0.922 0 0);
+  --sidebar-ring:       oklch(0.708 0 0);
+
+  /* --- ألوان بصيرة AI (وضع فاتح) --- */
+  --basira-bg-primary:  #ffffff;
+  --basira-bg-surface:  #f8fafc;
+  --basira-bg-elevated: #f1f5f9;
+  --basira-bg-overlay:  #e2e8f0;
+
+  --basira-text-primary:   #0f172a;
+  --basira-text-secondary: #64748b;
+  --basira-text-muted:     #94a3b8;
+
+  --basira-border-default: #e2e8f0;
+  --basira-border-strong:  #cbd5e1;
+  --basira-border-subtle:  #f1f5f9;
+
+  /* --- ألوان مشتركة لا تتغير بين الوضعين --- */
+  --basira-accent:         #6366f1;
+  --basira-accent-light:   #818cf8;
+  --basira-accent-dim:     #4f46e5;
+  --basira-accent-subtle:  #312e81;
+  --basira-success:        #10b981;
+  --basira-warning:        #f59e0b;
+  --basira-danger:         #ef4444;
+  --basira-info:           #3b82f6;
 }
+
+/* ============================================================
+   الوضع الداكن — Dark Mode
+   يُفعَّل بـ class="dark" (next-themes) أو prefers-color-scheme
+   ============================================================ */
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
+  color-scheme: dark;
+
+  /* --- ألوان shadcn (داكن) --- */
+  --background:         oklch(0.09 0.01 265);  /* #0a0a0f */
+  --foreground:         oklch(0.944 0.01 265);  /* #f1f5f9 */
+  --card:               oklch(0.118 0.012 265); /* #13131a */
+  --card-foreground:    oklch(0.944 0.01 265);
+  --popover:            oklch(0.155 0.013 265); /* #1c1c27 */
+  --popover-foreground: oklch(0.944 0.01 265);
+  --primary:            oklch(0.585 0.229 264);  /* #6366f1 */
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary:          oklch(0.155 0.013 265); /* #1c1c27 */
+  --secondary-foreground: oklch(0.944 0.01 265);
+  --muted:              oklch(0.155 0.013 265);
+  --muted-foreground:   oklch(0.607 0.017 265); /* #94a3b8 */
+  --accent:             oklch(0.585 0.229 264);  /* #6366f1 */
+  --accent-foreground:  oklch(0.985 0 0);
+  --destructive:        oklch(0.628 0.258 27);   /* #ef4444 */
+  --border:             oklch(0.196 0.016 265);  /* #1e293b */
+  --input:              oklch(0.225 0.018 265);  /* #1e293b */
+  --ring:               oklch(0.585 0.229 264);  /* #6366f1 */
+  --chart-1:            oklch(0.585 0.229 264);  /* indigo */
+  --chart-2:            oklch(0.696 0.17 162);   /* emerald */
+  --chart-3:            oklch(0.769 0.188 84);   /* amber */
+  --chart-4:            oklch(0.723 0.219 30);   /* rose */
+  --chart-5:            oklch(0.66 0.2 270);     /* violet */
+  --sidebar:            oklch(0.118 0.012 265);  /* #13131a */
+  --sidebar-foreground: oklch(0.944 0.01 265);
+  --sidebar-primary:    oklch(0.585 0.229 264);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar-accent:     oklch(0.155 0.013 265);
+  --sidebar-accent-foreground:  oklch(0.944 0.01 265);
+  --sidebar-border:     oklch(0.196 0.016 265);
+  --sidebar-ring:       oklch(0.585 0.229 264);
+
+  /* --- ألوان بصيرة AI (وضع داكن) --- */
+  --basira-bg-primary:  #0a0a0f;
+  --basira-bg-surface:  #13131a;
+  --basira-bg-elevated: #1c1c27;
+  --basira-bg-overlay:  #252535;
+
+  --basira-text-primary:   #f1f5f9;
+  --basira-text-secondary: #94a3b8;
+  --basira-text-muted:     #64748b;
+
+  --basira-border-default: #1e293b;
+  --basira-border-strong:  #334155;
+  --basira-border-subtle:  #0f172a;
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
+/* دعم prefers-color-scheme للمستخدمين غير مقيّدين بـ class */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+
+    --background:         oklch(0.09 0.01 265);
+    --foreground:         oklch(0.944 0.01 265);
+    --card:               oklch(0.118 0.012 265);
+    --card-foreground:    oklch(0.944 0.01 265);
+    --popover:            oklch(0.155 0.013 265);
+    --popover-foreground: oklch(0.944 0.01 265);
+    --primary:            oklch(0.585 0.229 264);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary:          oklch(0.155 0.013 265);
+    --secondary-foreground: oklch(0.944 0.01 265);
+    --muted:              oklch(0.155 0.013 265);
+    --muted-foreground:   oklch(0.607 0.017 265);
+    --accent:             oklch(0.585 0.229 264);
+    --accent-foreground:  oklch(0.985 0 0);
+    --destructive:        oklch(0.628 0.258 27);
+    --border:             oklch(0.196 0.016 265);
+    --input:              oklch(0.225 0.018 265);
+    --ring:               oklch(0.585 0.229 264);
+    --chart-1:            oklch(0.585 0.229 264);
+    --chart-2:            oklch(0.696 0.17 162);
+    --chart-3:            oklch(0.769 0.188 84);
+    --chart-4:            oklch(0.723 0.219 30);
+    --chart-5:            oklch(0.66 0.2 270);
+    --sidebar:            oklch(0.118 0.012 265);
+    --sidebar-foreground: oklch(0.944 0.01 265);
+    --sidebar-primary:    oklch(0.585 0.229 264);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent:     oklch(0.155 0.013 265);
+    --sidebar-accent-foreground:  oklch(0.944 0.01 265);
+    --sidebar-border:     oklch(0.196 0.016 265);
+    --sidebar-ring:       oklch(0.585 0.229 264);
+
+    --basira-bg-primary:  #0a0a0f;
+    --basira-bg-surface:  #13131a;
+    --basira-bg-elevated: #1c1c27;
+    --basira-bg-overlay:  #252535;
+
+    --basira-text-primary:   #f1f5f9;
+    --basira-text-secondary: #94a3b8;
+    --basira-text-muted:     #64748b;
+
+    --basira-border-default: #1e293b;
+    --basira-border-strong:  #334155;
+    --basira-border-subtle:  #0f172a;
   }
+}
+
+/* ============================================================
+   @layer base — الأنماط الأساسية للعناصر
+   Base element styles
+   ============================================================ */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+
+  html {
+    /* التمرير السلس */
+    scroll-behavior: smooth;
+    /* الارتفاع الكامل */
+    height: 100%;
+    /* منع الزيادة في حجم الخط على iOS */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* تحسين عرض الخطوط */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+
+    /* الخط الافتراضي يدعم العربية والإنجليزية */
+    @apply font-sans;
+  }
+
   body {
     @apply bg-background text-foreground;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    /* ارتفاع السطر المناسب للنص العربي */
+    line-height: 1.75;
+    transition:
+      background-color 400ms cubic-bezier(0.4, 0, 0.2, 1),
+      color 400ms cubic-bezier(0.4, 0, 0.2, 1);
   }
-  html {
-    @apply font-sans;
+
+  /* العناوين */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  /* روابط */
+  a {
+    color: var(--basira-accent-light, #818cf8);
+    text-decoration: none;
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  a:hover {
+    color: var(--basira-accent, #6366f1);
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--basira-accent, #6366f1);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* الصور والوسائط */
+  img, video, canvas, svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* الحقول ترث الخط */
+  input, button, textarea, select {
+    font: inherit;
+  }
+}
+
+/* ============================================================
+   تحسينات الطباعة العربية
+   Arabic Typography Refinements
+   ============================================================ */
+
+/* الخط العربي للعناصر التي تحمل dir=rtl أو lang=ar */
+:lang(ar),
+[lang="ar"],
+[dir="rtl"]:not([dir="rtl"] [dir="ltr"]) {
+  font-family: var(--font-ibm-plex-arabic, "IBM Plex Sans Arabic"), Tahoma, Arial, sans-serif;
+  /* ارتفاع السطر المناسب للحروف العربية */
+  line-height: 1.85;
+  /* مسافة الكلمات لتحسين القراءة */
+  word-spacing: 0.04em;
+}
+
+/* الخط الإنجليزي */
+:lang(en),
+[lang="en"],
+[dir="ltr"] {
+  font-family: var(--font-inter, "Inter"), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+/* أرقام مونو‌فضاء (لعرض الأرقام العقارية بشكل منتظم) */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ============================================================
+   شريط التمرير — Scrollbar Styling
+   ============================================================ */
+
+/* WebKit: Chrome / Safari / Edge */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--basira-bg-surface, #13131a);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--basira-border-strong, #334155);
+  border-radius: 9999px;
+  border: 2px solid var(--basira-bg-surface, #13131a);
+  transition: background 150ms ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--basira-text-muted, #64748b);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--basira-bg-surface, #13131a);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--basira-border-strong, #334155) var(--basira-bg-surface, #13131a);
+}
+
+/* الوضع الفاتح: شريط تمرير أفتح */
+.light ::-webkit-scrollbar-track,
+:root:not(.dark) ::-webkit-scrollbar-track {
+  background: var(--basira-bg-surface, #f8fafc);
+}
+
+.light ::-webkit-scrollbar-thumb,
+:root:not(.dark) ::-webkit-scrollbar-thumb {
+  background: var(--basira-border-strong, #cbd5e1);
+  border-color: var(--basira-bg-surface, #f8fafc);
+}
+
+/* ============================================================
+   لون التحديد — Selection Color Styling
+   ============================================================ */
+
+::selection {
+  background-color: color-mix(in srgb, var(--basira-accent, #6366f1) 35%, transparent);
+  color: #f1f5f9;
+}
+
+::-moz-selection {
+  background-color: color-mix(in srgb, var(--basira-accent, #6366f1) 35%, transparent);
+  color: #f1f5f9;
+}
+
+/* ============================================================
+   حالات التركيز — Focus States
+   ============================================================ */
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--basira-accent, #6366f1);
+  outline-offset: 2px;
+  border-radius: calc(var(--radius, 0.625rem) * 0.6);
+}
+
+/* ============================================================
+   @layer utilities — أدوات مساعدة مخصصة
+   Custom utility classes
+   ============================================================ */
+
+@layer utilities {
+  /* --- الخطوط --- */
+  .font-arabic {
+    font-family: var(--font-ibm-plex-arabic, "IBM Plex Sans Arabic"), Tahoma, Arial, sans-serif;
+  }
+
+  .font-latin {
+    font-family: var(--font-inter, "Inter"), -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  /* --- الاتجاه --- */
+  .dir-rtl { direction: rtl; }
+  .dir-ltr { direction: ltr; }
+
+  /* --- زجاج مضبب (Glassmorphism) --- */
+  .glass {
+    background: color-mix(in srgb, var(--basira-bg-elevated, #1c1c27) 80%, transparent);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border: 1px solid color-mix(in srgb, var(--basira-border-default, #1e293b) 60%, transparent);
+  }
+
+  .glass-strong {
+    background: color-mix(in srgb, var(--basira-bg-surface, #13131a) 90%, transparent);
+    backdrop-filter: blur(20px) saturate(200%);
+    -webkit-backdrop-filter: blur(20px) saturate(200%);
+    border: 1px solid color-mix(in srgb, var(--basira-border-strong, #334155) 40%, transparent);
+  }
+
+  /* --- توهج لوني --- */
+  .glow-accent {
+    box-shadow: 0 0 20px color-mix(in srgb, #6366f1 30%, transparent);
+  }
+
+  .glow-success {
+    box-shadow: 0 0 20px color-mix(in srgb, #10b981 30%, transparent);
+  }
+
+  .glow-danger {
+    box-shadow: 0 0 20px color-mix(in srgb, #ef4444 30%, transparent);
+  }
+
+  .glow-warning {
+    box-shadow: 0 0 20px color-mix(in srgb, #f59e0b 30%, transparent);
+  }
+
+  /* --- تدرجات نصية --- */
+  .text-gradient-accent {
+    background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-cool {
+    background: linear-gradient(135deg, #60a5fa 0%, #6366f1 50%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-warm {
+    background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* --- بطاقة داكنة --- */
+  .card-dark {
+    background: var(--basira-bg-surface, #13131a);
+    border: 1px solid var(--basira-border-default, #1e293b);
+    border-radius: var(--radius, 0.625rem);
+    box-shadow: 0 4px 24px color-mix(in srgb, #000000 40%, transparent);
+  }
+
+  .card-elevated {
+    background: var(--basira-bg-elevated, #1c1c27);
+    border: 1px solid var(--basira-border-strong, #334155);
+    border-radius: var(--radius, 0.625rem);
+    box-shadow: 0 8px 40px color-mix(in srgb, #000000 60%, transparent);
+  }
+
+  /* --- شريط تحميل متحرك (Skeleton Shimmer) --- */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--basira-bg-elevated, #1c1c27) 0%,
+      var(--basira-bg-overlay, #252535) 50%,
+      var(--basira-bg-elevated, #1c1c27) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s ease-in-out infinite;
+  }
+
+  /* --- نص مقتطع بنقاط (الاتجاه RTL آمن) --- */
+  .truncate-rtl {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    direction: rtl;
+  }
+
+  /* --- مؤشر إشارة نشطة (للإشعارات) --- */
+  .badge-pulse {
+    position: relative;
+  }
+
+  .badge-pulse::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 9999px;
+    background: var(--basira-accent, #6366f1);
+    opacity: 0.4;
+    animation: pulse-ring 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* --- خط فاصل بتدرج --- */
+  .divider-gradient {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--basira-border-strong, #334155) 30%,
+      var(--basira-border-strong, #334155) 70%,
+      transparent 100%
+    );
+  }
+}
+
+/* ============================================================
+   الحركات — Animations
+   ============================================================ */
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50%       { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ربط الحركات بـ Tailwind */
+@layer utilities {
+  .animate-fade-in     { animation: fade-in 0.4s cubic-bezier(0.4, 0, 0.2, 1) both; }
+  .animate-fade-in-up  { animation: fade-in-up 0.5s cubic-bezier(0.4, 0, 0.2, 1) both; }
+  .animate-slide-in-right { animation: slide-in-right 0.35s cubic-bezier(0.4, 0, 0.2, 1) both; }
+  .animate-slide-in-left  { animation: slide-in-left 0.35s cubic-bezier(0.4, 0, 0.2, 1) both; }
+}
+
+/* ============================================================
+   أنماط المحتوى النثري العربي — Arabic Prose
+   ============================================================ */
+
+@layer utilities {
+  .prose-arabic {
+    font-family: var(--font-ibm-plex-arabic, "IBM Plex Sans Arabic"), Tahoma, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 2;
+    color: var(--basira-text-secondary, #94a3b8);
+    direction: rtl;
+    text-align: right;
+  }
+
+  .prose-arabic p  { margin-bottom: 1.25em; }
+  .prose-arabic strong { color: var(--basira-text-primary, #f1f5f9); font-weight: 600; }
+  .prose-arabic em     { font-style: normal; color: var(--basira-accent-light, #818cf8); }
+}
+
+/* ============================================================
+   طباعة — Print Styles
+   ============================================================ */
+
+@media print {
+  *, *::before, *::after {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+  }
+  a[href]::after {
+    content: " (" attr(href) ")";
   }
 }

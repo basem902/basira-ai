@@ -1,0 +1,30 @@
+/**
+ * Basira AI - (app) Loading Skeleton
+ * حالة تحميل عامة لمجموعة (app)
+ */
+
+export default function AppLoading() {
+  return (
+    <div className="flex min-h-[60vh] w-full flex-col gap-6 p-6">
+      {/* Header skeleton */}
+      <div className="flex flex-col gap-3">
+        <div className="h-7 w-48 animate-pulse rounded-md bg-muted" />
+        <div className="h-4 w-72 animate-pulse rounded-md bg-muted/70" />
+      </div>
+
+      {/* Cards grid skeleton */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <div
+            key={i}
+            className="flex flex-col gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10"
+          >
+            <div className="h-5 w-32 animate-pulse rounded-md bg-muted" />
+            <div className="h-24 w-full animate-pulse rounded-md bg-muted/60" />
+            <div className="h-4 w-24 animate-pulse rounded-md bg-muted/70" />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
