@@ -1,0 +1,20 @@
+# Railway deployment config for Basira AI
+# https://docs.railway.app/reference/config-as-code
+
+[build]
+  # Nixpacks auto-detects Next.js. Override if you want Dockerfile later.
+  builder = "NIXPACKS"
+  # Use npm ci for reproducible installs + run the production build.
+  buildCommand = "npm ci && npm run build"
+
+[deploy]
+  startCommand = "npm run start"
+  # Restart on crash, up to 10 times.
+  restartPolicyType = "ON_FAILURE"
+  restartPolicyMaxRetries = 10
+  # Health check path — Next.js serves the landing at /
+  healthcheckPath = "/"
+  # 5 minute timeout — cold starts can be slow with Sentry + Supabase
+  healthcheckTimeout = 300
+  # Single instance for now — scale via Railway UI later
+  numReplicas = 1
