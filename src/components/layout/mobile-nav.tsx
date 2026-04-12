@@ -58,7 +58,7 @@ export function MobileNav() {
                 className={cn(
                   "mx-[-0.65rem] flex items-center gap-4 rounded-xl px-3 py-2 hover:text-foreground",
                   isActive
-                    ? "bg-muted text-foreground"
+                    ? "bg-primary/10 text-primary font-semibold"
                     : "text-muted-foreground"
                 )}
               >

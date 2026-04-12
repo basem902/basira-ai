@@ -19,7 +19,8 @@ export function TrendChart() {
     return <div className="w-full h-full min-h-[200px]" aria-hidden />;
   }
   return (
-    <ResponsiveContainer width="100%" height="100%" minHeight={200}>
+    <div className="w-full h-full min-h-[200px]">
+    <ResponsiveContainer width="100%" height="100%" minHeight={200} minWidth={0}>
       <AreaChart
         data={data}
         margin={{
@@ -70,5 +71,6 @@ export function TrendChart() {
         />
       </AreaChart>
     </ResponsiveContainer>
+    </div>
   );
 }

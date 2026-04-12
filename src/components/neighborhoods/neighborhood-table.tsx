@@ -49,7 +49,7 @@ function formatScore(score: number | null | undefined): number {
 
 export function NeighborhoodTable({ neighborhoods }: NeighborhoodTableProps) {
   return (
-    <div className="rounded-xl border bg-card shadow-sm overflow-hidden hidden md:block">
+    <div className="rounded-xl border bg-card shadow-sm overflow-x-auto hidden md:block">
       <Table>
         <TableHeader className="bg-muted/50">
           <TableRow>

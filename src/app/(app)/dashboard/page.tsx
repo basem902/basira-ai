@@ -195,7 +195,7 @@ export default async function DashboardPage() {
         </AnimatedItem>
       )}
 
-      <AnimatedItem className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <AnimatedItem className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard
           title="عدد الأحياء المُقيَّمة"
           value={totalNeighborhoodsValue}
@@ -226,11 +226,11 @@ export default async function DashboardPage() {
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-7">
         <AnimatedItem className="md:col-span-2 xl:col-span-5 rounded-xl border bg-card text-card-foreground shadow-sm flex flex-col">
-          <div className="p-6 pb-2 border-b">
-            <h3 className="font-semibold text-lg">مخطط اتجاهات أسعار المتر المتوقعة (جدة)</h3>
-            <p className="text-sm text-muted-foreground mt-1">توقعات النماذج الذكية للأشهر القادمة بناءً على البيانات التاريخية</p>
+          <div className="p-4 sm:p-6 pb-2 border-b">
+            <h3 className="font-semibold text-base sm:text-lg">مخطط اتجاهات أسعار المتر المتوقعة (جدة)</h3>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1">توقعات النماذج الذكية للأشهر القادمة بناءً على البيانات التاريخية</p>
           </div>
-          <div className="p-6 pt-6 h-64 sm:h-80 md:h-[380px] w-full mt-auto">
+          <div className="p-4 sm:p-6 pt-4 sm:pt-6 h-64 sm:h-80 md:h-[380px] w-full min-h-[200px] mt-auto">
             <TrendChart />
           </div>
         </AnimatedItem>
@@ -254,7 +254,7 @@ export default async function DashboardPage() {
         <div className="rounded-xl border bg-card shadow-sm p-6 lg:col-span-2 flex flex-col h-64 sm:h-80 md:h-[400px]">
           <h3 className="font-semibold mb-2">رادار الفرص (خريطة المزايا)</h3>
           <p className="text-sm text-muted-foreground mb-6">مقارنة المؤشرات الأساسية لأفضل 3 أحياء حسب التقييم</p>
-          <div className="flex-1 w-full min-h-0 relative">
+          <div className="flex-1 w-full min-h-[200px] relative">
              <ScoreRadar />
           </div>
         </div>

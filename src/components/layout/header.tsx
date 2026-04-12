@@ -1,6 +1,6 @@
 "use client";
 
-import { Search } from "lucide-react";
+import { Search, User, Settings, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -15,6 +15,8 @@ import {
 import { ThemeToggle } from "./theme-toggle";
 import { MobileNav } from "./mobile-nav";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import Link from "next/link";
+import { signOutAction } from "@/app/auth/actions";
 
 interface HeaderProps {
   /**
@@ -54,15 +56,27 @@ export function Header({ notificationSlot }: HeaderProps) {
             </Button>
           }
         />
-        <DropdownMenuContent align="end">
+        <DropdownMenuContent align="end" className="w-48">
           <DropdownMenuGroup>
             <DropdownMenuLabel>حسابي</DropdownMenuLabel>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuItem>الملف الشخصي</DropdownMenuItem>
-          <DropdownMenuItem>الإعدادات</DropdownMenuItem>
+          <DropdownMenuItem render={<Link href="/profile" />}>
+            <User className="h-4 w-4 me-2" />
+            الملف الشخصي
+          </DropdownMenuItem>
+          <DropdownMenuItem render={<Link href="/settings" />}>
+            <Settings className="h-4 w-4 me-2" />
+            الإعدادات
+          </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem>تسجيل الخروج</DropdownMenuItem>
+          <DropdownMenuItem
+            className="text-destructive focus:text-destructive"
+            onClick={() => signOutAction()}
+          >
+            <LogOut className="h-4 w-4 me-2" />
+            تسجيل الخروج
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </header>

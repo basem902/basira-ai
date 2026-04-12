@@ -21,7 +21,8 @@ export function ScoreRadar() {
     return <div className="w-full h-full min-h-[200px]" aria-hidden />;
   }
   return (
-    <ResponsiveContainer width="100%" height="100%" minHeight={200}>
+    <div className="w-full h-full min-h-[200px]">
+    <ResponsiveContainer width="100%" height="100%" minHeight={200} minWidth={0}>
       <RadarChart cx="50%" cy="50%" outerRadius="70%" data={data}>
         <PolarGrid stroke="var(--border)" />
         <PolarAngleAxis dataKey="subject" tick={{ fill: 'var(--foreground)', fontSize: 13, fontWeight: "500" }} />
@@ -43,5 +44,6 @@ export function ScoreRadar() {
         />
       </RadarChart>
     </ResponsiveContainer>
+    </div>
   );
 }

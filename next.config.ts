@@ -111,6 +111,27 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // Next.js build assets — immutable hashed filenames
+        source: "/_next/static/(.*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        // CDN caching for app routes: 10s fresh, revalidate in background
+        // Auth cookies still work via Vary: Cookie on Vercel's CDN
+        source: "/((?!api|_next|auth|login|signup|forgot-password|reset-password).*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "s-maxage=10, stale-while-revalidate=59",
+          },
+        ],
+      },
     ];
   },
 };
