@@ -1,32 +1,19 @@
 "use client";
-import { useEffect } from "react";
 
+/**
+ * PWA Service Worker registration — DISABLED for now.
+ *
+ * On Android, registering a SW + having a manifest with display:"standalone"
+ * causes Chrome to show a "Add to Home Screen" prompt, which then triggers
+ * Google Play Protect warnings ("تم حظر تطبيق غير آمن") because the app
+ * isn't signed via Play Store.
+ *
+ * Re-enable when:
+ * 1. The manifest display is set back to "standalone"
+ * 2. The app is wrapped in a TWA and published on Play Store, OR
+ * 3. You accept the Play Protect warning as acceptable UX
+ */
 export function ServiceWorkerRegistrar() {
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (!("serviceWorker" in navigator)) return;
-    // Only register in production to avoid stale caches interfering with HMR.
-    if (process.env.NODE_ENV !== "production") return;
-
-    navigator.serviceWorker
-      .register("/sw.js", { scope: "/" })
-      .then((reg) => {
-        // Auto-update on new SW
-        reg.addEventListener("updatefound", () => {
-          const nw = reg.installing;
-          if (!nw) return;
-          nw.addEventListener("statechange", () => {
-            if (nw.state === "installed" && navigator.serviceWorker.controller) {
-              // Prompt new version — simple console hint for now
-              console.log("[SW] new version installed");
-            }
-          });
-        });
-      })
-      .catch((err) => {
-        console.warn("[SW] registration failed:", err);
-      });
-  }, []);
-
+  // No-op — SW registration disabled to prevent Play Protect warnings
   return null;
 }

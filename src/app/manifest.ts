@@ -6,7 +6,10 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: 'بصيرة AI',
     description: 'منصتك المتقدمة للاستخبارات العقارية والتسعير الآلي لمدينة جدة والمملكة المدعومة بمحركات الذكاء الاصطناعي.',
     start_url: '/',
-    display: 'standalone',
+    display: 'browser',
+    // 'browser' prevents Android from auto-prompting PWA install
+    // (which triggers Google Play Protect warnings for unsigned apps).
+    // Switch back to 'standalone' once the app is published on Play Store.
     background_color: '#0f0f0f',
     theme_color: '#10b981',
     icons: [
