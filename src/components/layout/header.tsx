@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -54,7 +55,9 @@ export function Header({ notificationSlot }: HeaderProps) {
           }
         />
         <DropdownMenuContent align="end">
-          <DropdownMenuLabel>حسابي</DropdownMenuLabel>
+          <DropdownMenuGroup>
+            <DropdownMenuLabel>حسابي</DropdownMenuLabel>
+          </DropdownMenuGroup>
           <DropdownMenuSeparator />
           <DropdownMenuItem>الملف الشخصي</DropdownMenuItem>
           <DropdownMenuItem>الإعدادات</DropdownMenuItem>
