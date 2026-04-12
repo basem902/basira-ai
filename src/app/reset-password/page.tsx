@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/shared/password-input";
 import { Building2, ShieldCheck, AlertCircle } from "lucide-react";
 import Link from "next/link";
 import { AnimatedContainer, AnimatedItem } from "@/components/shared/animated-container";
@@ -51,12 +52,12 @@ export default async function ResetPasswordPage({
             {params?.token && <input type="hidden" name="token" value={params.token} />}
             <div className="space-y-2">
               <label className="text-sm font-medium">كلمة المرور الجديدة</label>
-              <Input name="password" type="password" placeholder="••••••••" required className="dir-ltr text-left" minLength={8} />
+              <PasswordInput name="password" placeholder="••••••••" required minLength={8} />
               <p className="text-[11px] text-muted-foreground">يجب أن تكون 8 أحرف على الأقل</p>
             </div>
             <div className="space-y-2">
               <label className="text-sm font-medium">تأكيد كلمة المرور</label>
-              <Input name="confirm_password" type="password" placeholder="••••••••" required className="dir-ltr text-left" minLength={8} />
+              <PasswordInput name="confirm_password" placeholder="••••••••" required minLength={8} />
             </div>
             <Button type="submit" className="w-full font-bold">
               حفظ كلمة المرور الجديدة

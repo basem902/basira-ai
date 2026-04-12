@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/shared/password-input";
 import { Building2, AlertCircle } from "lucide-react";
 import Link from "next/link";
 import { loginAction } from "@/app/auth/actions";
@@ -47,7 +48,7 @@ export default async function LoginPage({
                  <label className="text-sm font-medium">كلمة المرور</label>
                  <Link href="/forgot-password" className="text-xs text-primary hover:underline">نسيت الكلمة؟</Link>
               </div>
-              <Input name="password" type="password" placeholder="••••••••" required className="dir-ltr text-left" />
+              <PasswordInput name="password" placeholder="••••••••" required />
             </div>
 
             <div className="flex items-center gap-2">

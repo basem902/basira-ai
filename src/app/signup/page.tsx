@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/shared/password-input";
 import { Building2 } from "lucide-react";
 import Link from "next/link";
 import { registerAction } from "@/app/auth/actions";
@@ -29,7 +30,7 @@ export default function SignupPage() {
             
             <div className="space-y-2">
               <label className="text-sm font-medium">كلمة المرور</label>
-              <Input name="password" type="password" placeholder="••••••••" required className="dir-ltr text-left" />
+              <PasswordInput name="password" placeholder="••••••••" required />
             </div>
             
             <Button type="submit" className="w-full font-bold mt-2">إنشاء حسابي</Button>
