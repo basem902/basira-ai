@@ -30,10 +30,14 @@ export async function createClient() {
                   : options
               cookieStore.set(name, value, finalOptions)
             })
-          } catch {
+          } catch (err) {
             // The `setAll` method is called from a Server Component where
             // cookies cannot be set. This is expected and ignored in that
             // case — the middleware is responsible for refreshing sessions.
+            // Log in production to help diagnose cookie write failures.
+            if (typeof err === 'object' && err !== null && 'message' in err) {
+              console.warn('[supabase/server] setAll failed:', (err as Error).message)
+            }
           }
         },
       },
