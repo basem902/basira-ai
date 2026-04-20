@@ -72,7 +72,7 @@ jobs:
 
       - name: Upload coverage artifact
         if: steps.coverage-check.outputs.exists == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage
           path: coverage/
@@ -104,7 +104,7 @@ jobs:
 
       # Uncomment to upload the built output for debugging.
       # - name: Upload .next artifact
-      #   uses: actions/upload-artifact@v4
+      #   uses: actions/upload-artifact@v7
       #   with:
       #     name: next-build
       #     path: .next/
